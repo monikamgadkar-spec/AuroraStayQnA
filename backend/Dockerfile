@@ -4,13 +4,21 @@ FROM python:3.13.15-slim
 WORKDIR /app
 COPY . .
 
-RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir --timeout=120 --retries=5 --upgrade pip
 
+# Install CPU version of PyTorch
 RUN pip install --no-cache-dir \
+    --timeout=120 \
+    --retries=5 \
     torch \
     --index-url https://download.pytorch.org/whl/cpu
 
-RUN pip install --no-cache-dir -r requirements.txt
+
+# Install backend dependencies
+RUN pip install --no-cache-dir \
+    --timeout=120 \
+    --retries=5 \
+    -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 
