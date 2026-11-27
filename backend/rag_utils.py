@@ -1,7 +1,4 @@
 
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-
 # Retrieve the top-k relevant chunks from the FAISS vector store
 def retrieve(query: str, k: int = 4, vectorstore=None) -> list[str]:
 
