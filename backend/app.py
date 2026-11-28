@@ -17,7 +17,7 @@ EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
 VECTORSTORE_PATH = "faiss_index"
 
 # Gemini generation settings
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TEMPERATURE = 0.2
 TOP_P = 0.9
 MAX_TOKENS = 1024
