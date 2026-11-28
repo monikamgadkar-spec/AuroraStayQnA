@@ -85,7 +85,18 @@ if st.button("Submit", type="primary"):
                 result = response.json()
 
                 st.subheader("Answer")
-                st.write(result.get("answer", "No answer returned."))
+
+                answer_data = result.get("answer", "No answer returned.")
+
+                # Extract the actual answer from Gemini's response
+                if isinstance(answer_data, list) and answer_data:
+                    answer_text = answer_data[0].get("text", "No answer returned.")
+                elif isinstance(answer_data, dict):
+                    answer_text = answer_data.get("text", "No answer returned.")
+                else:
+                    answer_text = answer_data
+
+                st.markdown(answer_text)
 
                 if response_type == "Answer + Relevant Chunks":
                     st.subheader("Relevant Chunks")
