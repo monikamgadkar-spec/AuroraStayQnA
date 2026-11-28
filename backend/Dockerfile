@@ -4,7 +4,10 @@ FROM python:3.13.15-slim
 
 WORKDIR /app
 
-ENV PYTHONUNBUFFERED=1
+RUN pip install --no-cache-dir --upgrade pip \
+    --timeout 120 \
+    --retries 5
+    
 ENV HF_HOME=/app/huggingface
 
 COPY requirements.txt .
