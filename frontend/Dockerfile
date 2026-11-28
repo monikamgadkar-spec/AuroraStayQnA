@@ -5,12 +5,19 @@ FROM python:3.13.15-slim
 # Set the working directory inside the container
 WORKDIR /app
 
+COPY wheelhouse/ /tmp/wheelhouse/
+
 # Copy all files from the current directory to the container's /app directory
 COPY requirements.txt .
 
 
 # Install Python dependencies listed in requirements.txt
-RUN pip install --no-cache-dir --timeout 120 --retries 5 -r requirements.txt
+RUN pip install --no-cache-dir \
+    --no-index \
+    --find-links=/tmp/wheelhouse \
+    -r requirements.txt \
+    && rm -rf /tmp/wheelhouse
+
 
 COPY . .
 
